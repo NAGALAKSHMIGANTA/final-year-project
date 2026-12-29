@@ -1,0 +1,25 @@
+{
+  "python.analysis.extraPaths": [
+    "."
+  ],
+  "python.analysis.ignore": [
+    "samples/projects/**"
+  ],
+  "python.testing.unittestEnabled": true,
+  "python.testing.unittestArgs": [
+    "-v",
+    "-s",
+    "./tests",
+    "-p",
+    "test_*.py"
+  ],
+  "java.import.exclusions": [
+    "**/samples/projects/**"
+  ],
+  "java.project.sourcePaths": [
+    "samples/projects/java-spring-boot-app/src/main/java",
+    "samples/projects/java-gradle-spring/src/main/java",
+    "samples/projects/fullstack-react-spring/backend/src/main/java"
+  ],
+  "java.errors.incompleteClasspath.severity": "ignore"
+}

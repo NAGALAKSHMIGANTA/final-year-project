@@ -1,0 +1,129 @@
+{
+  "project_id": "SAMPLE-GRADLE-01",
+  "project_type": "backend",
+  "languages": [
+    "Java"
+  ],
+  "frameworks": [
+    "Spring Boot"
+  ],
+  "package_managers": [
+    "Gradle"
+  ],
+  "dependencies": [
+    {
+      "name": "org.springframework.boot:spring-boot-starter-web",
+      "version": null,
+      "ecosystem": "java",
+      "manifest": "build.gradle",
+      "scope": "runtime"
+    },
+    {
+      "name": "org.springframework.boot:spring-boot-starter-test",
+      "version": null,
+      "ecosystem": "java",
+      "manifest": "build.gradle",
+      "scope": "test"
+    }
+  ],
+  "entry_points": [
+    {
+      "path": "src/main/java/com/example/gradleapp/GradleAppApplication.java",
+      "role": "backend_entry",
+      "reason": "Java Spring Boot application main class"
+    }
+  ],
+  "build_commands": [
+    {
+      "command": "gradle build -x test",
+      "working_dir": ".",
+      "reason": "Gradle build configuration detected in build.gradle",
+      "source_file": "build.gradle",
+      "verified": false
+    }
+  ],
+  "start_commands": [
+    {
+      "command": "gradle bootRun",
+      "working_dir": ".",
+      "reason": "Spring Boot Gradle plugin/dependency detected",
+      "source_file": "build.gradle",
+      "verified": false
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "language",
+      "value": "Java",
+      "confidence": "high",
+      "reason": "Found Java build manifest 'build.gradle' and 1 .java file(s)",
+      "file": "build.gradle"
+    },
+    {
+      "kind": "package_manager",
+      "value": "Gradle",
+      "confidence": "high",
+      "reason": "Found Gradle build file at 'build.gradle'",
+      "file": "build.gradle"
+    },
+    {
+      "kind": "framework",
+      "value": "Spring Boot",
+      "confidence": "high",
+      "reason": "Found Spring Boot parent/plugin/starter dependency in build.gradle",
+      "file": "build.gradle"
+    }
+  ],
+  "unknowns": [],
+  "structure": {
+    "frontend_roots": [],
+    "backend_roots": [
+      "."
+    ],
+    "top_level_dirs": [
+      "src"
+    ],
+    "directories": [
+      "src",
+      "src/main",
+      "src/main/java",
+      "src/main/java/com",
+      "src/main/java/com/example",
+      "src/main/java/com/example/gradleapp"
+    ],
+    "folder_tree": {
+      "build.gradle": "configuration",
+      "src": {
+        "main": {
+          "java": {
+            "com": {
+              "example": {
+                "gradleapp": {
+                  "GradleAppApplication.java": "source"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "file_counts_by_category": {
+      "configuration": 1,
+      "source": 1
+    },
+    "manifest_files": [
+      "build.gradle"
+    ]
+  },
+  "scan_summary": {
+    "total_files_scanned": 2,
+    "skipped_files_count": 0,
+    "total_size_bytes": 702,
+    "ignored_dirs_encountered": [
+      ".gradle",
+      "build"
+    ],
+    "truncated": false
+  },
+  "warnings": []
+}

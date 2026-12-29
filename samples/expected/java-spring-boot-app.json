@@ -1,0 +1,132 @@
+{
+  "project_id": "SAMPLE-SPRING-01",
+  "project_type": "backend",
+  "languages": [
+    "Java"
+  ],
+  "frameworks": [
+    "Spring Boot"
+  ],
+  "package_managers": [
+    "Maven"
+  ],
+  "dependencies": [
+    {
+      "name": "org.springframework.boot:spring-boot-starter-web",
+      "version": null,
+      "ecosystem": "java",
+      "manifest": "pom.xml",
+      "scope": "compile"
+    },
+    {
+      "name": "org.springframework.boot:spring-boot-starter-actuator",
+      "version": null,
+      "ecosystem": "java",
+      "manifest": "pom.xml",
+      "scope": "compile"
+    }
+  ],
+  "entry_points": [
+    {
+      "path": "src/main/java/com/example/demo/DemoApplication.java",
+      "role": "backend_entry",
+      "reason": "Java Spring Boot application main class"
+    }
+  ],
+  "build_commands": [
+    {
+      "command": "mvn package -DskipTests",
+      "working_dir": ".",
+      "reason": "Maven build configuration detected in pom.xml",
+      "source_file": "pom.xml",
+      "verified": false
+    }
+  ],
+  "start_commands": [
+    {
+      "command": "mvn spring-boot:run",
+      "working_dir": ".",
+      "reason": "Spring Boot Maven project detected",
+      "source_file": "pom.xml",
+      "verified": false
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "language",
+      "value": "Java",
+      "confidence": "high",
+      "reason": "Found Java build manifest 'pom.xml' and 1 .java file(s)",
+      "file": "pom.xml"
+    },
+    {
+      "kind": "package_manager",
+      "value": "Maven",
+      "confidence": "high",
+      "reason": "Found Maven pom.xml at 'pom.xml'",
+      "file": "pom.xml"
+    },
+    {
+      "kind": "framework",
+      "value": "Spring Boot",
+      "confidence": "high",
+      "reason": "Found Spring Boot parent/plugin/starter dependency in pom.xml",
+      "file": "pom.xml"
+    }
+  ],
+  "unknowns": [],
+  "structure": {
+    "frontend_roots": [],
+    "backend_roots": [
+      "."
+    ],
+    "top_level_dirs": [
+      "src"
+    ],
+    "directories": [
+      "src",
+      "src/main",
+      "src/main/java",
+      "src/main/java/com",
+      "src/main/java/com/example",
+      "src/main/java/com/example/demo",
+      "src/main/resources"
+    ],
+    "folder_tree": {
+      "pom.xml": "configuration",
+      "src": {
+        "main": {
+          "java": {
+            "com": {
+              "example": {
+                "demo": {
+                  "DemoApplication.java": "source"
+                }
+              }
+            }
+          },
+          "resources": {
+            "application.properties": "configuration"
+          }
+        }
+      }
+    },
+    "file_counts_by_category": {
+      "configuration": 2,
+      "source": 1
+    },
+    "manifest_files": [
+      "pom.xml"
+    ]
+  },
+  "scan_summary": {
+    "total_files_scanned": 3,
+    "skipped_files_count": 0,
+    "total_size_bytes": 1474,
+    "ignored_dirs_encountered": [
+      "target"
+    ],
+    "truncated": false
+  },
+  "warnings": []
+}

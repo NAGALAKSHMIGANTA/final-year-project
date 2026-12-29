@@ -1,0 +1,4 @@
+# Unknown Sample
+
+This folder contains only plain notes and a single ambiguous script without any project manifest.
+The detector must report unknown rather than guessing a framework.

@@ -1,0 +1,9 @@
+[project]
+name = "sample-django-app"
+version = "0.1.0"
+description = "Sample Django web application"
+requires-python = ">=3.11"
+dependencies = [
+    "django>=5.1,<5.2",
+    "gunicorn>=23.0.0",
+]

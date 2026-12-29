@@ -1,0 +1,104 @@
+{
+  "valid": [
+    {
+      "filename": "react-vite-app.zip",
+      "project": "react-vite-app",
+      "expected_upload_result": "accept",
+      "file_count": 7,
+      "notes": "Valid ZIP archive for sample project 'react-vite-app'."
+    },
+    {
+      "filename": "python-fastapi-api.zip",
+      "project": "python-fastapi-api",
+      "expected_upload_result": "accept",
+      "file_count": 3,
+      "notes": "Valid ZIP archive for sample project 'python-fastapi-api'."
+    },
+    {
+      "filename": "python-django-app.zip",
+      "project": "python-django-app",
+      "expected_upload_result": "accept",
+      "file_count": 3,
+      "notes": "Valid ZIP archive for sample project 'python-django-app'."
+    },
+    {
+      "filename": "java-spring-boot-app.zip",
+      "project": "java-spring-boot-app",
+      "expected_upload_result": "accept",
+      "file_count": 3,
+      "notes": "Valid ZIP archive for sample project 'java-spring-boot-app'."
+    },
+    {
+      "filename": "java-gradle-spring.zip",
+      "project": "java-gradle-spring",
+      "expected_upload_result": "accept",
+      "file_count": 2,
+      "notes": "Valid ZIP archive for sample project 'java-gradle-spring'."
+    },
+    {
+      "filename": "fullstack-react-spring.zip",
+      "project": "fullstack-react-spring",
+      "expected_upload_result": "accept",
+      "file_count": 9,
+      "notes": "Valid ZIP archive for sample project 'fullstack-react-spring'."
+    },
+    {
+      "filename": "unknown-project.zip",
+      "project": "unknown-project",
+      "expected_upload_result": "accept",
+      "file_count": 2,
+      "notes": "Valid ZIP archive for sample project 'unknown-project'."
+    }
+  ],
+  "invalid": [
+    {
+      "filename": "zero_byte.zip",
+      "expected_upload_result": "reject",
+      "reason": "empty_file",
+      "notes": "0-byte file with .zip extension; not a valid ZIP archive."
+    },
+    {
+      "filename": "empty_archive.zip",
+      "expected_upload_result": "reject",
+      "reason": "empty_archive",
+      "notes": "Valid ZIP container containing 0 files."
+    },
+    {
+      "filename": "corrupted.zip",
+      "expected_upload_result": "reject",
+      "reason": "corrupted_archive",
+      "notes": "Truncated/corrupted ZIP header and payload."
+    },
+    {
+      "filename": "not_a_zip_disguised.zip",
+      "expected_upload_result": "reject",
+      "reason": "invalid_zip_magic",
+      "notes": "Plain text file renamed to .zip."
+    },
+    {
+      "filename": "plain_notes.txt",
+      "expected_upload_result": "reject",
+      "reason": "disallowed_extension",
+      "notes": "File extension is .txt instead of .zip."
+    },
+    {
+      "filename": "path_traversal.zip",
+      "expected_upload_result": "reject",
+      "reason": "path_traversal",
+      "notes": "Contains '../../outside_target.txt'; extraction service must reject."
+    },
+    {
+      "filename": "absolute_path.zip",
+      "expected_upload_result": "reject",
+      "reason": "absolute_entry_path",
+      "notes": "Contains leading slash entry '/etc/passwd_simulation'; must reject."
+    },
+    {
+      "filename": "excessive_file_count.zip",
+      "expected_upload_result": "reject_if_limit_under_1200",
+      "reason": "excessive_file_count",
+      "file_count": 1200,
+      "notes": "Contains 1,200 files to test file-count limits in upload/scanner."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "project_id": "SAMPLE-UNKNOWN-01",
+  "project_type": "unknown",
+  "languages": [],
+  "frameworks": [],
+  "package_managers": [],
+  "dependencies": [],
+  "entry_points": [],
+  "build_commands": [],
+  "start_commands": [],
+  "evidence": [],
+  "unknowns": [
+    "Single Python file 'helper.py' found without requirements.txt or pyproject.toml; insufficient evidence for stack classification.",
+    "No programming language could be confirmed from the scanned files.",
+    "No supported framework detected from verified project manifests."
+  ],
+  "structure": {
+    "frontend_roots": [],
+    "backend_roots": [],
+    "top_level_dirs": [],
+    "directories": [],
+    "folder_tree": {
+      "helper.py": "source",
+      "notes.txt": "documentation"
+    },
+    "file_counts_by_category": {
+      "documentation": 1,
+      "source": 1
+    },
+    "manifest_files": []
+  },
+  "scan_summary": {
+    "total_files_scanned": 2,
+    "skipped_files_count": 0,
+    "total_size_bytes": 288,
+    "ignored_dirs_encountered": [],
+    "truncated": false
+  },
+  "warnings": []
+}

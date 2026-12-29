@@ -1,0 +1,18 @@
+{
+  "include": [
+    "project_intelligence",
+    "tests",
+    "samples/build_test_zips.py",
+    "samples/generate_expected_snapshots.py"
+  ],
+  "exclude": [
+    "samples/projects",
+    "samples/zips",
+    "**/__pycache__"
+  ],
+  "extraPaths": [
+    "."
+  ],
+  "pythonVersion": "3.14",
+  "typeCheckingMode": "basic"
+}

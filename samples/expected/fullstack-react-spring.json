@@ -1,0 +1,232 @@
+{
+  "project_id": "SAMPLE-FULLSTACK-01",
+  "project_type": "full_stack",
+  "languages": [
+    "JavaScript",
+    "Java",
+    "HTML"
+  ],
+  "frameworks": [
+    "React",
+    "Vite",
+    "Spring Boot"
+  ],
+  "package_managers": [
+    "npm",
+    "Maven"
+  ],
+  "dependencies": [
+    {
+      "name": "org.springframework.boot:spring-boot-starter-web",
+      "version": null,
+      "ecosystem": "java",
+      "manifest": "backend/pom.xml",
+      "scope": "compile"
+    },
+    {
+      "name": "react",
+      "version": "^18.3.1",
+      "ecosystem": "node",
+      "manifest": "frontend/package.json",
+      "scope": "runtime"
+    },
+    {
+      "name": "react-dom",
+      "version": "^18.3.1",
+      "ecosystem": "node",
+      "manifest": "frontend/package.json",
+      "scope": "runtime"
+    },
+    {
+      "name": "vite",
+      "version": "^5.4.2",
+      "ecosystem": "node",
+      "manifest": "frontend/package.json",
+      "scope": "dev"
+    }
+  ],
+  "entry_points": [
+    {
+      "path": "backend/src/main/java/com/example/fullstack/BackendApplication.java",
+      "role": "backend_entry",
+      "reason": "Java Spring Boot application main class"
+    },
+    {
+      "path": "frontend/index.html",
+      "role": "frontend_html",
+      "reason": "HTML entry shell"
+    },
+    {
+      "path": "frontend/src/App.jsx",
+      "role": "frontend_root_component",
+      "reason": "Root frontend UI component"
+    },
+    {
+      "path": "frontend/src/main.jsx",
+      "role": "frontend_entry",
+      "reason": "Frontend application bootstrap module"
+    }
+  ],
+  "build_commands": [
+    {
+      "command": "mvn package -DskipTests",
+      "working_dir": "backend",
+      "reason": "Maven build configuration detected in pom.xml",
+      "source_file": "backend/pom.xml",
+      "verified": false
+    },
+    {
+      "command": "npm run build",
+      "working_dir": "frontend",
+      "reason": "Defined in scripts.build (vite build)",
+      "source_file": "frontend/package.json",
+      "verified": false
+    }
+  ],
+  "start_commands": [
+    {
+      "command": "mvn spring-boot:run",
+      "working_dir": "backend",
+      "reason": "Spring Boot Maven project detected",
+      "source_file": "backend/pom.xml",
+      "verified": false
+    },
+    {
+      "command": "npm run dev",
+      "working_dir": "frontend",
+      "reason": "Defined in scripts.dev (vite)",
+      "source_file": "frontend/package.json",
+      "verified": false
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "language",
+      "value": "JavaScript",
+      "confidence": "high",
+      "reason": "Found valid package.json and 2 JS file(s)",
+      "file": "frontend/package.json"
+    },
+    {
+      "kind": "language",
+      "value": "Java",
+      "confidence": "high",
+      "reason": "Found Java build manifest 'backend/pom.xml' and 1 .java file(s)",
+      "file": "backend/pom.xml"
+    },
+    {
+      "kind": "language",
+      "value": "HTML",
+      "confidence": "high",
+      "reason": "Found 1 HTML file(s) in project structure",
+      "file": "frontend/index.html"
+    },
+    {
+      "kind": "package_manager",
+      "value": "npm",
+      "confidence": "high",
+      "reason": "Found package-lock.json",
+      "file": "frontend/package.json"
+    },
+    {
+      "kind": "framework",
+      "value": "React",
+      "confidence": "high",
+      "reason": "Found 'react' in frontend/package.json",
+      "file": "frontend/package.json"
+    },
+    {
+      "kind": "framework",
+      "value": "Vite",
+      "confidence": "high",
+      "reason": "Found 'vite' in frontend/package.json",
+      "file": "frontend/package.json"
+    },
+    {
+      "kind": "package_manager",
+      "value": "Maven",
+      "confidence": "high",
+      "reason": "Found Maven pom.xml at 'backend/pom.xml'",
+      "file": "backend/pom.xml"
+    },
+    {
+      "kind": "framework",
+      "value": "Spring Boot",
+      "confidence": "high",
+      "reason": "Found Spring Boot parent/plugin/starter dependency in backend/pom.xml",
+      "file": "backend/pom.xml"
+    }
+  ],
+  "unknowns": [],
+  "structure": {
+    "frontend_roots": [
+      "frontend"
+    ],
+    "backend_roots": [
+      "backend"
+    ],
+    "top_level_dirs": [
+      "backend",
+      "frontend"
+    ],
+    "directories": [
+      "backend",
+      "backend/src",
+      "backend/src/main",
+      "backend/src/main/java",
+      "backend/src/main/java/com",
+      "backend/src/main/java/com/example",
+      "backend/src/main/java/com/example/fullstack",
+      "frontend",
+      "frontend/src"
+    ],
+    "folder_tree": {
+      "README.md": "documentation",
+      "backend": {
+        "pom.xml": "configuration",
+        "src": {
+          "main": {
+            "java": {
+              "com": {
+                "example": {
+                  "fullstack": {
+                    "BackendApplication.java": "source"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "frontend": {
+        "index.html": "source",
+        "jsconfig.json": "configuration",
+        "package-lock.json": "configuration",
+        "package.json": "configuration",
+        "src": {
+          "App.jsx": "source",
+          "main.jsx": "source"
+        }
+      }
+    },
+    "file_counts_by_category": {
+      "configuration": 4,
+      "documentation": 1,
+      "source": 4
+    },
+    "manifest_files": [
+      "backend/pom.xml",
+      "frontend/package.json"
+    ]
+  },
+  "scan_summary": {
+    "total_files_scanned": 9,
+    "skipped_files_count": 0,
+    "total_size_bytes": 35910,
+    "ignored_dirs_encountered": [
+      "frontend/node_modules"
+    ],
+    "truncated": false
+  },
+  "warnings": []
+}

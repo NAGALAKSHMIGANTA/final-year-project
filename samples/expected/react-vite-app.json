@@ -1,0 +1,185 @@
+{
+  "project_id": "SAMPLE-REACT-01",
+  "project_type": "frontend",
+  "languages": [
+    "TypeScript",
+    "HTML"
+  ],
+  "frameworks": [
+    "React",
+    "Vite"
+  ],
+  "package_managers": [
+    "npm"
+  ],
+  "dependencies": [
+    {
+      "name": "react",
+      "version": "^18.3.1",
+      "ecosystem": "node",
+      "manifest": "package.json",
+      "scope": "runtime"
+    },
+    {
+      "name": "react-dom",
+      "version": "^18.3.1",
+      "ecosystem": "node",
+      "manifest": "package.json",
+      "scope": "runtime"
+    },
+    {
+      "name": "react-router-dom",
+      "version": "^6.26.0",
+      "ecosystem": "node",
+      "manifest": "package.json",
+      "scope": "runtime"
+    },
+    {
+      "name": "@types/react",
+      "version": "^18.3.5",
+      "ecosystem": "node",
+      "manifest": "package.json",
+      "scope": "dev"
+    },
+    {
+      "name": "@types/react-dom",
+      "version": "^18.3.0",
+      "ecosystem": "node",
+      "manifest": "package.json",
+      "scope": "dev"
+    },
+    {
+      "name": "@vitejs/plugin-react",
+      "version": "^4.3.1",
+      "ecosystem": "node",
+      "manifest": "package.json",
+      "scope": "dev"
+    },
+    {
+      "name": "typescript",
+      "version": "^5.5.3",
+      "ecosystem": "node",
+      "manifest": "package.json",
+      "scope": "dev"
+    },
+    {
+      "name": "vite",
+      "version": "^5.4.2",
+      "ecosystem": "node",
+      "manifest": "package.json",
+      "scope": "dev"
+    }
+  ],
+  "entry_points": [
+    {
+      "path": "index.html",
+      "role": "frontend_html",
+      "reason": "HTML entry shell"
+    },
+    {
+      "path": "src/App.tsx",
+      "role": "frontend_root_component",
+      "reason": "Root frontend UI component"
+    },
+    {
+      "path": "src/main.tsx",
+      "role": "frontend_entry",
+      "reason": "Frontend application bootstrap module"
+    }
+  ],
+  "build_commands": [
+    {
+      "command": "npm run build",
+      "working_dir": ".",
+      "reason": "Defined in scripts.build (tsc -b && vite build)",
+      "source_file": "package.json",
+      "verified": false
+    }
+  ],
+  "start_commands": [
+    {
+      "command": "npm run preview",
+      "working_dir": ".",
+      "reason": "Defined in scripts.preview (vite preview)",
+      "source_file": "package.json",
+      "verified": false
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "language",
+      "value": "TypeScript",
+      "confidence": "high",
+      "reason": "Found TypeScript dependency or tsconfig.json",
+      "file": "package.json"
+    },
+    {
+      "kind": "language",
+      "value": "HTML",
+      "confidence": "high",
+      "reason": "Found 1 HTML file(s) in project structure",
+      "file": "index.html"
+    },
+    {
+      "kind": "package_manager",
+      "value": "npm",
+      "confidence": "medium",
+      "reason": "Found package.json (default npm)",
+      "file": "package.json"
+    },
+    {
+      "kind": "framework",
+      "value": "React",
+      "confidence": "high",
+      "reason": "Found 'react' in package.json",
+      "file": "package.json"
+    },
+    {
+      "kind": "framework",
+      "value": "Vite",
+      "confidence": "high",
+      "reason": "Found 'vite' in package.json",
+      "file": "package.json"
+    }
+  ],
+  "unknowns": [],
+  "structure": {
+    "frontend_roots": [
+      "."
+    ],
+    "backend_roots": [],
+    "top_level_dirs": [
+      "src"
+    ],
+    "directories": [
+      "src"
+    ],
+    "folder_tree": {
+      "README.md": "documentation",
+      "index.html": "source",
+      "package.json": "configuration",
+      "tsconfig.json": "configuration",
+      "vite.config.ts": "configuration",
+      "src": {
+        "App.tsx": "source",
+        "main.tsx": "source"
+      }
+    },
+    "file_counts_by_category": {
+      "configuration": 3,
+      "documentation": 1,
+      "source": 3
+    },
+    "manifest_files": [
+      "package.json"
+    ]
+  },
+  "scan_summary": {
+    "total_files_scanned": 7,
+    "skipped_files_count": 0,
+    "total_size_bytes": 1719,
+    "ignored_dirs_encountered": [],
+    "truncated": false
+  },
+  "warnings": []
+}

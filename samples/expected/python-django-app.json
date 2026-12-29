@@ -1,0 +1,104 @@
+{
+  "project_id": "SAMPLE-DJANGO-01",
+  "project_type": "backend",
+  "languages": [
+    "Python"
+  ],
+  "frameworks": [
+    "Django"
+  ],
+  "package_managers": [
+    "pip"
+  ],
+  "dependencies": [
+    {
+      "name": "django",
+      "version": ">=5.1,<5.2",
+      "ecosystem": "python",
+      "manifest": "pyproject.toml",
+      "scope": "runtime"
+    },
+    {
+      "name": "gunicorn",
+      "version": ">=23.0.0",
+      "ecosystem": "python",
+      "manifest": "pyproject.toml",
+      "scope": "runtime"
+    }
+  ],
+  "entry_points": [
+    {
+      "path": "manage.py",
+      "role": "backend_cli_entry",
+      "reason": "Django management entry script"
+    }
+  ],
+  "build_commands": [],
+  "start_commands": [
+    {
+      "command": "python manage.py runserver 0.0.0.0:8000",
+      "working_dir": ".",
+      "reason": "Django dependency with manage.py entry script",
+      "source_file": "pyproject.toml",
+      "verified": false
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "language",
+      "value": "Python",
+      "confidence": "high",
+      "reason": "Found Python manifest 'pyproject.toml' and 2 .py file(s)",
+      "file": "pyproject.toml"
+    },
+    {
+      "kind": "package_manager",
+      "value": "pip",
+      "confidence": "medium",
+      "reason": "Found Python manifest 'pyproject.toml'",
+      "file": "pyproject.toml"
+    },
+    {
+      "kind": "framework",
+      "value": "Django",
+      "confidence": "high",
+      "reason": "Found 'django' in pyproject.toml (manage.py also present)",
+      "file": "pyproject.toml"
+    }
+  ],
+  "unknowns": [],
+  "structure": {
+    "frontend_roots": [],
+    "backend_roots": [
+      "."
+    ],
+    "top_level_dirs": [
+      "config"
+    ],
+    "directories": [
+      "config"
+    ],
+    "folder_tree": {
+      "manage.py": "source",
+      "pyproject.toml": "configuration",
+      "config": {
+        "settings.py": "source"
+      }
+    },
+    "file_counts_by_category": {
+      "configuration": 1,
+      "source": 2
+    },
+    "manifest_files": [
+      "pyproject.toml"
+    ]
+  },
+  "scan_summary": {
+    "total_files_scanned": 3,
+    "skipped_files_count": 0,
+    "total_size_bytes": 514,
+    "ignored_dirs_encountered": [],
+    "truncated": false
+  },
+  "warnings": []
+}

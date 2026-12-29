@@ -1,0 +1,120 @@
+{
+  "project_id": "SAMPLE-FASTAPI-01",
+  "project_type": "backend",
+  "languages": [
+    "Python"
+  ],
+  "frameworks": [
+    "FastAPI"
+  ],
+  "package_managers": [
+    "pip"
+  ],
+  "dependencies": [
+    {
+      "name": "fastapi",
+      "version": "==0.115.0",
+      "ecosystem": "python",
+      "manifest": "requirements.txt",
+      "scope": "runtime"
+    },
+    {
+      "name": "uvicorn",
+      "version": "==0.30.6",
+      "ecosystem": "python",
+      "manifest": "requirements.txt",
+      "scope": "runtime"
+    },
+    {
+      "name": "pydantic",
+      "version": "==2.9.2",
+      "ecosystem": "python",
+      "manifest": "requirements.txt",
+      "scope": "runtime"
+    }
+  ],
+  "entry_points": [
+    {
+      "path": "app/main.py",
+      "role": "backend_entry",
+      "reason": "Python application entry module"
+    }
+  ],
+  "build_commands": [
+    {
+      "command": "pip install -r requirements.txt",
+      "working_dir": ".",
+      "reason": "Python dependency installation from requirements.txt",
+      "source_file": "requirements.txt",
+      "verified": false
+    }
+  ],
+  "start_commands": [
+    {
+      "command": "uvicorn app.main:app --host 0.0.0.0 --port 8000",
+      "working_dir": ".",
+      "reason": "FastAPI dependency with detected Python entry module",
+      "source_file": "requirements.txt",
+      "verified": false
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "language",
+      "value": "Python",
+      "confidence": "high",
+      "reason": "Found Python manifest 'requirements.txt' and 1 .py file(s)",
+      "file": "requirements.txt"
+    },
+    {
+      "kind": "package_manager",
+      "value": "pip",
+      "confidence": "medium",
+      "reason": "Found Python manifest 'requirements.txt'",
+      "file": "requirements.txt"
+    },
+    {
+      "kind": "framework",
+      "value": "FastAPI",
+      "confidence": "high",
+      "reason": "Found 'fastapi' in requirements.txt",
+      "file": "requirements.txt"
+    }
+  ],
+  "unknowns": [],
+  "structure": {
+    "frontend_roots": [],
+    "backend_roots": [
+      "."
+    ],
+    "top_level_dirs": [
+      "app"
+    ],
+    "directories": [
+      "app"
+    ],
+    "folder_tree": {
+      "README.md": "documentation",
+      "requirements.txt": "configuration",
+      "app": {
+        "main.py": "source"
+      }
+    },
+    "file_counts_by_category": {
+      "configuration": 1,
+      "documentation": 1,
+      "source": 1
+    },
+    "manifest_files": [
+      "requirements.txt"
+    ]
+  },
+  "scan_summary": {
+    "total_files_scanned": 3,
+    "skipped_files_count": 0,
+    "total_size_bytes": 509,
+    "ignored_dirs_encountered": [],
+    "truncated": false
+  },
+  "warnings": []
+}
